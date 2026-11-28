@@ -398,6 +398,42 @@ html[data-theme="dark"] .p-btn.s-open,html[data-theme="dark"] .badge.s-open{back
 .ns-tag{align-self:center; background:var(--success-bg); color:var(--success); border:1px solid var(--bd-success); border-radius:999px; padding:2px 10px; font-size:.68rem; font-weight:700; letter-spacing:.03em;}
 .map-wrap{max-width:900px; margin:0 auto 22px;}
 
+/* error log (reasons for wrong / unattempted questions) and its summary */
+#errorlog-screen{display:none; background:var(--card); max-width:880px; width:auto; align-self:stretch; margin:20px auto; border-radius:14px; border:1px solid var(--border); padding:24px; height:100%; overflow-y:auto;}
+.el-intro{color:var(--muted); font-size:.9rem; margin:4px 0 16px; line-height:1.5;}
+.el-card{border:1px solid var(--border); border-left:4px solid #e0a030; border-radius:12px; padding:14px; margin-bottom:12px; background:var(--surface-2);}
+.el-card.done{border-left-color:var(--success);}
+.el-card.flash{box-shadow:0 0 0 3px #e0a030;}
+.el-h{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px;}
+.el-h b{font-family:'JetBrains Mono',monospace; font-size:1rem;}
+.el-tag{font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px;}
+.el-tag.w{background:var(--danger-bg); color:var(--danger);} .el-tag.s{background:var(--review-bg); color:var(--review);} .el-tag.p{background:var(--warn-bg); color:var(--warn);}
+.el-diff{font-size:.72rem; color:var(--muted); border:1px solid var(--border-strong); border-radius:999px; padding:1px 8px;}
+.el-where{font-size:.82rem; color:var(--muted); margin-bottom:4px;}
+.el-ans{font-size:.85rem; margin-bottom:6px;}
+.el-q{margin:4px 0 10px; font-size:.88rem;}
+.el-q summary{cursor:pointer; color:var(--accent-dark); font-weight:600; font-size:.82rem;}
+.el-q .el-qbody{margin-top:8px; padding:10px; background:var(--surface); border:1px solid var(--border); border-radius:8px; line-height:1.55;}
+.el-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+.el-chip{border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:7px 13px; font-size:.82rem; font-weight:500; cursor:pointer; font-family:'Inter',sans-serif;}
+.el-chip.sug:not(.on){border-style:dashed; border-color:var(--accent); color:var(--accent-dark);}
+.el-chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+html[data-theme="dark"] .el-chip.on{color:#0d1226;}
+.el-note{width:100%; padding:8px 10px; font-size:.85rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font-family:'Inter',sans-serif;}
+.el-bar{position:sticky; bottom:-24px; margin:16px -24px -24px; padding:12px 24px; background:var(--card); border-top:1px solid var(--border); display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; border-radius:0 0 14px 14px;}
+.el-bar .info{font-size:.85rem; color:var(--muted);}
+.el-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:10px 0 16px;}
+.el-stat{background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center;}
+.el-stat b{display:block; font:700 1.3rem 'Space Grotesk',sans-serif;} .el-stat span{font-size:.75rem; color:var(--muted);}
+.el-sec{margin:22px 0 8px; font-size:1rem; font-family:'Space Grotesk',sans-serif; border-bottom:1px solid var(--border); padding-bottom:6px;}
+.el-hb{display:flex; align-items:center; gap:8px; margin:6px 0; font-size:.86rem;}
+.el-hb .lbl{width:170px; flex:none;} .el-hb .t{flex:1; height:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; overflow:hidden;} .el-hb .t i{display:block; height:100%; background:var(--accent);} .el-hb .v{width:96px; text-align:right; flex:none; font-size:.8rem; color:var(--muted);}
+.el-hb.warn .t i{background:var(--danger);}
+.el-tip{background:var(--accent-bg); border-left:4px solid var(--accent); border-radius:0 10px 10px 0; padding:12px 14px; margin:8px 0; font-size:.9rem; line-height:1.55;}
+.el-tbl{width:100%; border-collapse:collapse; font-size:.82rem; margin-top:6px;} .el-tbl th,.el-tbl td{border:1px solid var(--border); padding:7px; text-align:left; vertical-align:top;} .el-tbl th{background:var(--surface-2);}
+.el-actions{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 4px;}
+@media (max-width:600px){ #errorlog-screen{padding:16px; margin:10px; width:auto;} .el-bar{margin:14px -16px -16px; padding:10px 16px; bottom:-16px;} .el-hb .lbl{width:110px;} }
+
 /* phone: jump buttons on top, then Recently added, then Recent activity, then Folders */
 body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette" button belongs to the test screen only */
 .dash-jump{display:none;}
@@ -419,6 +455,9 @@ body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette
   html[data-theme="dark"]{--ink:#14161a; --card:#fff; --surface:#fff; --surface-2:#fafaf8; --border:#e5e4de; --success:#3f8f5f; --success-bg:#e9f5ee; --danger:#c1503f; --danger-bg:#fbeae6; --accent:#3454d1; --accent-bg:#ecf0fc; --accent-dark:#24399e; --muted:#6b6d70; --page-bg:#fff;}
   .top-nav,.header,.progress-track,#dashboard-screen,#test-app,.no-print,.prog-strip,.map-wrap,.next-steps,.advice-card.no-print{display:none !important;}
   #result-screen,#review-screen{display:block !important; margin:0; padding:0; max-width:100%; page-break-after:always; border:none;}
+  body.errorlog-open #result-screen, body.errorlog-open #review-screen{display:none !important;}
+  body.errorlog-open #errorlog-screen{display:block !important; margin:0; padding:0; max-width:100%; border:none; height:auto; overflow:visible;}
+  .el-bar,.el-actions{display:none !important;} .el-card,.el-tip{break-inside:avoid;}
   .review-card{page-break-inside:avoid; border:1px solid #ccc; background:transparent;}
   .solution-box{background:#f9f9f9; border-left:4px solid #000;}
 }
@@ -594,6 +633,8 @@ body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette
     <button class="btn-primary" onclick="generatePDF()">Download full PDF report</button>
   </div>
 </div>
+
+<div id="errorlog-screen"><div id="errorlog-content"></div></div>
 
 <script>
 const MAX_TESTS_TO_SCAN = 2000;
@@ -1004,6 +1045,239 @@ function renderResultExtras(mode, score, maxScore, attemptCount, correctCount) {
   let suggest = adv.suggest; if (suggest === 'next' && !nx) suggest = 'review';
   document.getElementById('next-steps').innerHTML = items.map(it => `<div class="ns-item">${it.id === suggest ? '<span class="ns-tag">Suggested for you</span>' : ''}${it.html}</div>`).join('');
   refreshSnake('result'); refreshSnake('review');
+  refreshErrorLogButton();
+}
+
+/* ================= v5: error log (reasons for wrong / unattempted questions) ================= */
+/* Needs a tag file tags/test_XXX.js (chapter, topic, difficulty per question). Private to the student: nothing is sent anywhere. */
+const EL_REASONS = [['R1', 'Not taught / new'], ['R2', 'Concept unclear'], ['R3', 'Forgot formula'], ['R4', 'Careless slip'], ['R5', 'Time ran out'], ['R6', 'Guessed / skipped']];
+const EL_RN = Object.fromEntries(EL_REASONS);
+const EL_DIFF = { E: 'Easy', M: 'Medium', H: 'Hard' };
+let currentHistoryIndex = -1;   // history entry of the attempt shown on the result screen
+let ELS = null;                 // error-log state of that attempt {reasons, notes, done, report}
+const tagMissing = {};
+const elEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const elPlain = s => String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+function loadTags(testId) {
+  return new Promise(res => {
+    if (window.tagBank && window.tagBank[testId]) return res(window.tagBank[testId]);
+    if (tagMissing[testId]) return res(null);
+    const s = document.createElement('script');
+    s.src = 'tags/' + testId + '.js?v=' + Date.now();
+    s.onload = () => res((window.tagBank && window.tagBank[testId]) || null);
+    s.onerror = () => { tagMissing[testId] = true; res(null); };
+    document.head.appendChild(s);
+  });
+}
+function elHistory() { return safeGetJSON('jee_simulator_history', []); }
+function elSave() {
+  if (currentHistoryIndex < 0 || !ELS) return;
+  const h = elHistory(); if (!h[currentHistoryIndex]) return;
+  h[currentHistoryIndex].errorLog = ELS;
+  safeSetJSON('jee_simulator_history', h);
+}
+/* the questions of this attempt that lost marks, with their tags */
+function elIssues() {
+  const tags = window.tagBank && window.tagBank[currentTestId]; if (!tags) return [];
+  const td = window.testBank[currentTestId] || {}; const ms = td.markingSchemes || null;
+  const out = [];
+  questions.forEach((q, i) => {
+    if (!q || q.type === 'passage') return;
+    const st = testState[i] || {};
+    const r = evaluateAnswer(q, st.answer, currentExamPattern, ms);
+    const full = getMarks(q, ms).full;
+    if (r.isAnswered && r.points >= full) return;
+    const master = testBankQuestionIndex(currentTestId, q);
+    const tag = (tags.questions && tags.questions[master]) || {};
+    out.push({ i, master, q, r, full, lost: full - r.points, status: !r.isAnswered ? 'skip' : (r.points > 0 ? 'part' : 'wrong'), tag });
+  });
+  return out;
+}
+function elSuggest(it) {
+  if (it.status === 'skip') return it.tag.diff === 'H' ? 'R1' : 'R5';
+  return it.tag.diff === 'E' ? 'R4' : it.tag.diff === 'H' ? 'R1' : 'R2';
+}
+function showErrorLogScreen(on) {
+  document.getElementById('errorlog-screen').style.display = on ? 'block' : 'none';
+  document.body.classList.toggle('errorlog-open', on);
+  if (on) { document.getElementById('result-screen').style.display = 'none'; document.getElementById('review-screen').style.display = 'none'; window.scrollTo(0, 0); document.getElementById('errorlog-screen').scrollTop = 0; }
+}
+async function openErrorLog() {
+  const tags = await loadTags(currentTestId);
+  if (!tags) { showToast('The error log is not available for this test yet.', true); return; }
+  const h = elHistory();
+  if (currentHistoryIndex < 0 || !h[currentHistoryIndex]) { showToast('Could not find this attempt.', true); return; }
+  ELS = h[currentHistoryIndex].errorLog || { reasons: {}, notes: {}, done: false };
+  showErrorLogScreen(true);
+  if (ELS.done && ELS.report) elRenderSummary(); else elRenderForm();
+}
+function closeErrorLog() {
+  showErrorLogScreen(false);
+  document.getElementById('result-screen').style.display = 'block';
+  refreshErrorLogButton();
+  window.scrollTo(0, 0);
+}
+function elRenderForm() {
+  const issues = elIssues();
+  const host = document.getElementById('errorlog-content');
+  const td = window.testBank[currentTestId] || {};
+  if (!issues.length) {
+    host.innerHTML = `<h2 style="margin:0 0 8px;">Error log</h2><div class="el-tip">Perfect paper: no wrong or unattempted question, so there is nothing to log. Well done!</div><div class="el-actions"><button class="btn-secondary" onclick="closeErrorLog()">&larr; Back to result</button></div>`;
+    return;
+  }
+  const tags = window.tagBank[currentTestId]; const subName = {}; (tags.subjects || []).forEach(s => { subName[s.code] = s.name; });
+  const cards = issues.map(it => {
+    const t = it.tag, lab = it.status === 'wrong' ? 'Wrong' : it.status === 'part' ? 'Partial' : 'Not attempted';
+    const cls = it.status === 'skip' ? 's' : it.status === 'part' ? 'p' : 'w';
+    const where = [subName[t.sub], t.chapter, t.topic].filter(Boolean).join(' · ');
+    const sg = elSuggest(it); const picked = ELS.reasons[it.master];
+    const ansLine = (it.status === 'skip' ? '' : 'Your answer: ' + it.r.displayAns + ' &nbsp;·&nbsp; ') + 'Correct: ' + it.r.correctDisplay;
+    const body = String(it.q.text || '').replace(/<div class=['"]section-instruction['"]>[\s\S]*?<\/div><\/div>/, '');
+    const labels = getLabels();
+    const opts = (it.q.options || []).map((o, k) => `<div style="margin-top:4px;"><b>${labels[k] || (k + 1)})</b> ${o}</div>`).join('');
+    return `<div class="el-card ${picked ? 'done' : ''}" id="elc-${it.master}">
+      <div class="el-h"><b>Q${it.i + 1}</b><span class="el-tag ${cls}">${lab}</span>${t.diff ? `<span class="el-diff">${EL_DIFF[t.diff] || t.diff}</span>` : ''}</div>
+      <div class="el-where">${elEsc(where)}</div>
+      <div class="el-ans">${ansLine}</div>
+      <details class="el-q"><summary>Show question</summary><div class="el-qbody">${body}${opts}</div></details>
+      <div class="el-chips">${EL_REASONS.map(([c, tx]) => `<button class="el-chip ${picked === c ? 'on' : ''} ${sg === c ? 'sug' : ''}" data-c="${c}" onclick="elPick(${it.master},'${c}')">${tx}</button>`).join('')}</div>
+      <input class="el-note" placeholder="Optional note: what went wrong?" value="${elEsc(ELS.notes[it.master] || '')}" oninput="elNote(${it.master}, this.value)">
+    </div>`;
+  }).join('');
+  host.innerHTML = `<h2 style="margin:0 0 4px;">Error log</h2>
+    <div class="el-intro"><b>${elEsc(td.title || '')}</b><br>Tap one reason for every wrong or unattempted question (the dashed one is a suggestion). Only you can see this. When all are filled you get a summary of your errors and weak areas.</div>
+    <div class="el-actions" style="margin-top:0;"><button class="btn-secondary" onclick="elUseSuggestions()">Use suggestions for the rest</button><button class="btn-secondary" onclick="closeErrorLog()">&larr; Back to result</button></div>
+    ${cards}
+    <div class="el-bar"><span class="info" id="el-info"></span><button class="btn-primary" onclick="elSubmit()">See my summary</button></div>`;
+  elUpdateBar(issues); applyMath();
+}
+function elUpdateBar(issues) {
+  issues = issues || elIssues();
+  const done = issues.filter(it => ELS.reasons[it.master]).length, left = issues.length - done;
+  const el = document.getElementById('el-info');
+  if (el) el.innerHTML = done + ' of ' + issues.length + ' reasons filled' + (left ? ' &middot; <b style="color:var(--warn);">' + left + ' to go</b>' : ' &middot; <b style="color:var(--success);">all done</b>');
+}
+function elPick(m, c) {
+  if (ELS.reasons[m] === c) delete ELS.reasons[m]; else ELS.reasons[m] = c;
+  elSave();
+  const card = document.getElementById('elc-' + m);
+  if (card) { card.querySelectorAll('.el-chip').forEach(b => b.classList.toggle('on', ELS.reasons[m] === b.dataset.c)); card.classList.toggle('done', !!ELS.reasons[m]); }
+  elUpdateBar();
+}
+let elNoteTimer = null;
+function elNote(m, v) { ELS.notes[m] = v; clearTimeout(elNoteTimer); elNoteTimer = setTimeout(elSave, 500); }
+function elUseSuggestions() {
+  elIssues().forEach(it => { if (!ELS.reasons[it.master]) ELS.reasons[it.master] = elSuggest(it); });
+  elSave(); elRenderForm();
+}
+function elSubmit() {
+  const issues = elIssues();
+  const missing = issues.filter(it => !ELS.reasons[it.master]);
+  if (missing.length) {
+    const c = document.getElementById('elc-' + missing[0].master);
+    if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1600); }
+    showToast(missing.length + ' question' + (missing.length > 1 ? 's' : '') + ' still need a reason.', true);
+    return;
+  }
+  ELS.report = elBuildReport(issues); ELS.done = true; ELS.doneAt = new Date().toISOString();
+  elSave(); elRenderSummary();
+}
+/* a self-contained report, so the summary can be shown again later without the tag file */
+function elBuildReport(issues) {
+  const td = window.testBank[currentTestId] || {}; const ms = td.markingSchemes || null; const tags = window.tagBank[currentTestId];
+  const subjects = {}; (tags.subjects || []).forEach(s => { subjects[s.code] = s.name; });
+  let score = 0, max = 0; const chapters = {}, diffs = {}, types = {}; const counts = { ok: 0, wrong: 0, part: 0, skip: 0 };
+  const tn = { mcq: 'Single correct', multi_mcq: 'Multiple correct', numerical: 'Numerical', matrix_match: 'Matrix match' };
+  questions.forEach((q, i) => {
+    if (!q || q.type === 'passage') return;
+    const st = testState[i] || {}; const r = evaluateAnswer(q, st.answer, currentExamPattern, ms); const full = getMarks(q, ms).full;
+    const master = testBankQuestionIndex(currentTestId, q); const tg = (tags.questions && tags.questions[master]) || {};
+    const ok = r.isAnswered && r.points >= full;
+    score += r.points; max += full;
+    const status = ok ? 'ok' : (!r.isAnswered ? 'skip' : (r.points > 0 ? 'part' : 'wrong')); counts[status]++;
+    const ck = (tg.sub || '') + '|' + (tg.chapter || 'Untagged');
+    const c = chapters[ck] || (chapters[ck] = { sub: tg.sub || '', chapter: tg.chapter || 'Untagged', total: 0, correct: 0, lost: 0 });
+    c.total++; if (ok) c.correct++; else c.lost += (full - r.points);
+    const dk = EL_DIFF[tg.diff] || 'Untagged'; const d = diffs[dk] || (diffs[dk] = { q: 0, ok: 0, wrong: 0, skip: 0 });
+    d.q++; if (status === 'ok') d.ok++; else if (status === 'skip') d.skip++; else d.wrong++;
+    const tk = tn[q.type] || q.type; const ty = types[tk] || (types[tk] = { q: 0, ok: 0, wrong: 0, skip: 0 });
+    ty.q++; if (status === 'ok') ty.ok++; else if (status === 'skip') ty.skip++; else ty.wrong++;
+  });
+  const mistakes = issues.map(it => ({ n: it.i + 1, sub: it.tag.sub || '', chapter: it.tag.chapter || 'Untagged', topic: it.tag.topic || '', diff: it.tag.diff || '', status: it.status,
+    code: ELS.reasons[it.master], reason: EL_RN[ELS.reasons[it.master]] || '', note: ELS.notes[it.master] || '', lost: it.lost, ans: it.status === 'skip' ? '' : elPlain(it.r.displayAns), key: elPlain(it.r.correctDisplay) }));
+  return { testId: currentTestId, testName: td.title || '', score, max, counts, subjects, chapters: Object.values(chapters), diffs, types, mistakes };
+}
+function elBars(rows, warn) {   // rows: [label, value, text]
+  const mx = Math.max(1, ...rows.map(r => r[1]));
+  return rows.map(r => `<div class="el-hb ${warn ? 'warn' : ''}"><span class="lbl">${elEsc(r[0])}</span><div class="t"><i style="width:${Math.round(r[1] / mx * 100)}%"></i></div><span class="v">${elEsc(r[2])}</span></div>`).join('');
+}
+const EL_TIPS = {
+  R1: 'These topics were new to you. Ask your teacher to cover them, or study them first from the class notes, before solving more questions.',
+  R2: 'The idea is not clear yet. Re-read the theory of these chapters and solve 5 to 10 basic questions of each before attempting mixed tests.',
+  R3: 'You know the method but forgot a formula. Make a one-page formula sheet for these chapters and revise it daily.',
+  R4: 'These were slips. Check signs, units, the question asked and the options again before you mark. Many of these were avoidable marks.',
+  R5: 'Time ran out. Do the questions you are sure of first, set a time limit per question, and practise sections in Solve mode against the clock.',
+  R6: 'You guessed or skipped. With negative marking, attempt only when you can eliminate options. Otherwise study these topics first.'
+};
+function elRenderSummary() {
+  const rep = ELS.report; const host = document.getElementById('errorlog-content');
+  const mis = rep.mistakes || [];
+  const subName = rep.subjects || {};
+  const byReason = {}; mis.forEach(m => { const k = m.reason || 'Untagged'; const x = byReason[k] || (byReason[k] = { n: 0, lost: 0 }); x.n++; x.lost += m.lost; });
+  const reasonRows = Object.entries(byReason).sort((a, b) => b[1].lost - a[1].lost).map(([k, v]) => [k, v.lost, v.n + ' Q · −' + v.lost + ' marks']);
+  const chapRows = rep.chapters.filter(c => c.lost > 0).sort((a, b) => b.lost - a.lost);
+  const subs = [...new Set(chapRows.map(c => c.sub))];
+  const weakHtml = subs.map(s => `<div style="margin-top:8px;"><b style="font-size:.9rem;">${elEsc(subName[s] || s || 'All')}</b>${elBars(chapRows.filter(c => c.sub === s).slice(0, 6).map(c => [c.chapter, c.lost, '−' + c.lost + ' marks · ' + c.correct + '/' + c.total + ' right']), true)}</div>`).join('');
+  const topic = {}; mis.forEach(m => { const k = m.sub + '|' + m.chapter + '|' + m.topic; const x = topic[k] || (topic[k] = { sub: m.sub, chapter: m.chapter, topic: m.topic, n: 0, lost: 0, reasons: {} }); x.n++; x.lost += m.lost; x.reasons[m.reason] = (x.reasons[m.reason] || 0) + 1; });
+  const topicRows = Object.values(topic).sort((a, b) => b.lost - a.lost).slice(0, 12);
+  const topTop = reasonRows[0] ? reasonRows[0][0] : '';
+  const topCode = (EL_REASONS.find(r => r[1] === topTop) || [])[0];
+  const topChaps = chapRows.slice(0, 3).map(c => c.chapter).join(', ');
+  const easyLost = mis.filter(m => m.diff === 'E').length;
+  let tips = '';
+  if (topCode) tips += `<div class="el-tip"><b>Biggest leak: ${elEsc(topTop)}.</b> ${EL_TIPS[topCode]}${topChaps ? ' Start with: <b>' + elEsc(topChaps) + '</b>.' : ''}</div>`;
+  if (easyLost >= 3) tips += `<div class="el-tip"><b>${easyLost} of your lost questions were Easy.</b> Slow down on questions you know and check every answer once.</div>`;
+  const diffTbl = rows => '<table class="el-tbl"><tr><th></th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Blank</th><th>Accuracy*</th></tr>' + rows.map(([k, x]) => `<tr><td>${elEsc(k)}</td><td>${x.q}</td><td>${x.ok}</td><td>${x.wrong}</td><td>${x.skip}</td><td><b>${x.ok + x.wrong ? Math.round(x.ok * 100 / (x.ok + x.wrong)) + '%' : '-'}</b></td></tr>`).join('') + '</table>';
+  const dOrder = ['Easy', 'Medium', 'Hard', 'Untagged'].filter(k => rep.diffs[k]).map(k => [k, rep.diffs[k]]);
+  const tOrder = Object.entries(rep.types);
+  // across every finished error log on this device (only this student's data)
+  const logs = elHistory().filter(h => h.errorLog && h.errorLog.done && h.errorLog.report);
+  let across = '';
+  if (logs.length > 1) {
+    const rs = {}, cs = {};
+    logs.forEach(h => h.errorLog.report.mistakes.forEach(m => { rs[m.reason] = (rs[m.reason] || 0) + m.lost; const k = (h.errorLog.report.subjects[m.sub] || m.sub) + ' · ' + m.chapter; cs[k] = (cs[k] || 0) + m.lost; }));
+    across = `<h3 class="el-sec">Across all your error logs (${logs.length} tests)</h3><b style="font-size:.88rem;">Why you lose marks</b>${elBars(Object.entries(rs).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v, '−' + v + ' marks']))}<b style="font-size:.88rem;">Chapters that cost most marks</b>${elBars(Object.entries(cs).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => [k, v, '−' + v + ' marks']), true)}`;
+  }
+  host.innerHTML = `<h2 style="margin:0 0 2px;">Error log summary</h2>
+    <div class="el-intro"><b>${elEsc(rep.testName)}</b><br>${elEsc(studentName || localStorage.getItem('jee_student_name') || '')} · saved on this device only</div>
+    <div class="el-grid"><div class="el-stat"><b>${rep.score} / ${rep.max}</b><span>Score</span></div><div class="el-stat"><b>${rep.counts.ok}</b><span>Correct</span></div><div class="el-stat"><b>${rep.counts.wrong + rep.counts.part}</b><span>Wrong</span></div><div class="el-stat"><b>${rep.counts.skip}</b><span>Not attempted</span></div></div>
+    ${tips}
+    <h3 class="el-sec">Why you lost marks</h3>${elBars(reasonRows)}
+    <h3 class="el-sec">Weak areas: chapters to revisit first</h3>${weakHtml || '<p class="el-intro">No chapter lost marks.</p>'}
+    <h3 class="el-sec">Topics inside those chapters</h3><table class="el-tbl"><tr><th>Chapter · topic</th><th>Qs</th><th>Marks lost</th><th>Reasons</th></tr>${topicRows.map(t => `<tr><td><b>${elEsc(t.chapter)}</b><br><span style="color:var(--muted);">${elEsc(t.topic)}</span></td><td>${t.n}</td><td>${t.lost}</td><td>${Object.entries(t.reasons).map(([k, v]) => elEsc(k) + (v > 1 ? ' ×' + v : '')).join(', ')}</td></tr>`).join('')}</table>
+    <h3 class="el-sec">By difficulty</h3>${diffTbl(dOrder)}
+    <h3 class="el-sec">By question type</h3>${diffTbl(tOrder)}<p style="font-size:.75rem;color:var(--muted);margin:6px 0 0;">*Accuracy = correct out of the questions you attempted.</p>
+    <h3 class="el-sec">Your mistakes in detail</h3><table class="el-tbl"><tr><th>Q</th><th>Chapter · topic</th><th>You</th><th>Key</th><th>Reason</th></tr>${mis.map(m => `<tr><td>${m.n}</td><td><b>${elEsc(m.chapter)}</b><br><span style="color:var(--muted);">${elEsc(m.topic)}</span></td><td>${elEsc(m.ans || '-')}</td><td>${elEsc(m.key)}</td><td>${elEsc(m.reason)}${m.note ? '<br><span style="color:var(--muted);">' + elEsc(m.note) + '</span>' : ''}</td></tr>`).join('')}</table>
+    ${across}
+    <div class="el-actions no-print"><button class="btn-primary" onclick="window.print()">Print / Save as PDF</button><button class="btn-secondary" onclick="elEditReasons()">Edit my reasons</button><button class="btn-secondary" onclick="closeErrorLog()">&larr; Back to result</button></div>`;
+  window.scrollTo(0, 0); document.getElementById('errorlog-screen').scrollTop = 0;
+}
+function elEditReasons() { ELS.done = false; elSave(); elRenderForm(); window.scrollTo(0, 0); document.getElementById('errorlog-screen').scrollTop = 0; }
+/* button on the result screen (shown only when this test has a tag file) */
+async function refreshErrorLogButton() {
+  const box = document.getElementById('next-steps'); if (!box) return;
+  box.querySelectorAll('.ns-errlog').forEach(e => e.remove());
+  const tags = await loadTags(currentTestId); if (!tags) return;
+  const issues = elIssues();
+  const h = elHistory(); const log = (h[currentHistoryIndex] || {}).errorLog;
+  let label, tag;
+  if (!issues.length) { return; }
+  if (log && log.done) { label = 'View my error log summary'; tag = 'Done'; }
+  else { const n = log ? issues.filter(it => log.reasons && log.reasons[it.master]).length : 0; label = n ? 'Continue error log (' + n + '/' + issues.length + ')' : 'Fill error log (' + issues.length + ' questions)'; tag = 'Find your weak areas'; }
+  const div = document.createElement('div'); div.className = 'ns-item ns-errlog';
+  div.innerHTML = `<span class="ns-tag">${tag}</span><button class="btn-primary" onclick="openErrorLog()">${label}</button>`;
+  box.insertBefore(div, box.firstChild);
 }
 
 function jumpToSection(id) {
@@ -1140,6 +1414,8 @@ function goBack() {
       testActive = false; clearProgress();
       goHome();
     }
+  } else if (document.getElementById('errorlog-screen').style.display === 'block') {
+    closeErrorLog();
   } else if (document.getElementById('review-screen').style.display === 'block') {
     document.getElementById('review-screen').style.display = 'none';
     document.getElementById('result-screen').style.display = 'block';
@@ -1154,6 +1430,7 @@ function goHome() {
   document.getElementById('test-app').style.display = 'none';
   document.getElementById('review-screen').style.display = 'none';
   document.getElementById('result-screen').style.display = 'none';
+  showErrorLogScreen(false);
   document.getElementById('timer-display').style.display = 'none';
   document.getElementById('progress-track').style.display = 'none';
   document.getElementById('current-test-title').textContent = '';
@@ -2265,6 +2542,7 @@ function autoSubmit() {
     mode: finishedSolve ? 'solve' : 'test'
   });
   safeSetJSON('jee_simulator_history', history);
+  currentHistoryIndex = history.length - 1;
 
   const timeUsed = testState.reduce((a, st) => a + ((st && st.timeSpent) || 0), 0);
   const resPayload = {
@@ -2346,6 +2624,7 @@ function reconstructQuestions(entry) {
 }
 
 function loadPastReview(historyIndex) {
+  currentHistoryIndex = historyIndex;
   let history = safeGetJSON('jee_simulator_history', []);
   const entry = history[historyIndex];
   if (!entry || !entry.savedState) {
