@@ -1261,6 +1261,7 @@ function elRenderSummary() {
     <h3 class="el-sec">Your mistakes in detail</h3><table class="el-tbl"><tr><th>Q</th><th>Chapter · topic</th><th>You</th><th>Key</th><th>Reason</th></tr>${mis.map(m => `<tr><td>${m.n}</td><td><b>${elEsc(m.chapter)}</b><br><span style="color:var(--muted);">${elEsc(m.topic)}</span></td><td>${elEsc(m.ans || '-')}</td><td>${elEsc(m.key)}</td><td>${elEsc(m.reason)}${m.note ? '<br><span style="color:var(--muted);">' + elEsc(m.note) + '</span>' : ''}</td></tr>`).join('')}</table>
     ${across}
     <div class="el-actions no-print"><button class="btn-primary" onclick="window.print()">Print / Save as PDF</button><button class="btn-secondary" onclick="elEditReasons()">Edit my reasons</button><button class="btn-secondary" onclick="closeErrorLog()">&larr; Back to result</button></div>`;
+  applyMath();   // answers and keys in the mistakes table contain $...$ maths
   window.scrollTo(0, 0); document.getElementById('errorlog-screen').scrollTop = 0;
 }
 function elEditReasons() { ELS.done = false; elSave(); elRenderForm(); window.scrollTo(0, 0); document.getElementById('errorlog-screen').scrollTop = 0; }
