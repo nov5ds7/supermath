@@ -398,6 +398,21 @@ html[data-theme="dark"] .p-btn.s-open,html[data-theme="dark"] .badge.s-open{back
 .ns-tag{align-self:center; background:var(--success-bg); color:var(--success); border:1px solid var(--bd-success); border-radius:999px; padding:2px 10px; font-size:.68rem; font-weight:700; letter-spacing:.03em;}
 .map-wrap{max-width:900px; margin:0 auto 22px;}
 
+/* phone: jump buttons on top, then Recently added, then Recent activity, then Folders */
+body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette" button belongs to the test screen only */
+.dash-jump{display:none;}
+@keyframes jumpPulse{0%{box-shadow:0 0 0 0 var(--accent);} 100%{box-shadow:0 0 0 14px transparent;}}
+.jump-flash{animation:jumpPulse .9s ease-out;}
+@media (max-width:850px){
+  .dash-jump{display:flex; gap:10px; margin-bottom:14px;}
+  .dash-jump .btn{padding:12px 10px; font-size:.9rem;}
+  .main-layout{display:flex; flex-direction:column; gap:14px;}
+  .left-content{display:contents;}
+  .right-sidebar{order:1; flex:none; min-width:0; width:auto; align-self:stretch;}
+  .history-block{order:2; margin-top:0;}
+  #folders-section{order:3; background:var(--card); padding:16px; border-radius:14px; border:1px solid var(--border);}
+}
+
 @media print{
   body{background:#fff !important; color:#000; height:auto; display:block;}
   body::before{display:none;}
@@ -482,15 +497,21 @@ html[data-theme="dark"] .p-btn.s-open,html[data-theme="dark"] .badge.s-open{back
     <h2>Welcome to your dashboard</h2>
     <p>Select a category below or search the library to begin your practice.</p>
   </div>
+  <div class="dash-jump" id="dash-jump">
+    <button class="btn btn-next" onclick="jumpToSection('folders-section')">&#128193; Folders</button>
+    <button class="btn btn-slate" onclick="jumpToSection('history-section')">&#128339; Test history</button>
+  </div>
   <div class="main-layout">
     <div class="left-content">
+      <div id="folders-section">
       <div class="dashboard-header">
         <h3 id="dash-title">Categories</h3>
         <input type="text" id="global-search" class="search-bar" placeholder="Search tests or topics..." oninput="handleSearch()">
       </div>
       <div id="library-container"><p class="loading-text">Looking for tests…</p></div>
+      </div>
 
-      <div class="history-block">
+      <div class="history-block" id="history-section">
         <h3>Recent activity</h3>
         <div id="history-table-container"><p class="loading-text">No past attempts found. Take a test to see your analytics here.</p></div>
         <button class="btn-secondary no-print" style="margin-top:14px;width:100%;" onclick="clearHistory()">Clear history</button>
@@ -714,6 +735,7 @@ function toggleHidePalette() {
 }
 function applyModeUI() {
   document.getElementById('test-app').classList.toggle('solve-mode', solveMode);
+  document.body.classList.toggle('in-test', !!testActive);
   applyPaletteVisibility();
   document.getElementById('mode-chip').style.display = (solveMode && testActive) ? 'inline-block' : 'none';
   document.getElementById('btn-submit').textContent = solveMode ? 'Finish solving' : 'Submit test';
@@ -984,6 +1006,12 @@ function renderResultExtras(mode, score, maxScore, attemptCount, correctCount) {
   refreshSnake('result'); refreshSnake('review');
 }
 
+function jumpToSection(id) {
+  const el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+  setTimeout(() => el.classList.remove('jump-flash'), 1000);
+}
 function togglePalette(force) {
   const p = document.getElementById('right-panel');
   const open = (force !== undefined) ? force : !p.classList.contains('pal-open');
@@ -2174,6 +2202,7 @@ function autoSubmit() {
   document.getElementById('timer-display').style.display = 'none';
   document.getElementById('progress-track').style.display = 'none';
   const finishedSolve = solveMode;
+  document.body.classList.remove('in-test');
   trackTime();
   if (!finishedSolve) captureCurrentAnswer();   // in Solve mode only a checked answer counts
 
