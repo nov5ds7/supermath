@@ -323,6 +323,11 @@ body[data-mode="solve"]::before{background-image:url("data:image/svg+xml,%3Csvg 
 .prog-strip{padding:10px 16px 12px; background:var(--card); border-bottom:1px solid var(--border);}
 .prog-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--faint);}
 .prog-toggle{border:1px solid var(--border-strong); background:var(--surface); color:var(--muted); border-radius:999px; padding:3px 12px; font-size:.72rem; font-weight:600; cursor:pointer; text-transform:none; letter-spacing:0; font-family:'Inter',sans-serif;}
+.prog-btns{display:inline-flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+.prog-submit{display:none; background:var(--btn-bg); color:#fff; border-color:var(--btn-bg);}
+body.pal-hidden .prog-submit{display:inline-block;}
+@media (min-width:851px){ #right-panel.pal-hidden{display:none;} }
+@media (max-width:850px){ #pal-hide-btn, .prog-submit{display:none !important;} }
 .prog-strip.hidden .snake{display:none;}
 .prog-strip.hidden .prog-head{margin-bottom:0;}
 .snake{--b:34px; --g:9px; --cols:10; display:flex; flex-direction:column; gap:var(--g); width:calc(var(--cols) * (var(--b) + var(--g)) - var(--g)); max-width:100%;}
@@ -505,7 +510,7 @@ html[data-theme="dark"] .p-btn.s-open,html[data-theme="dark"] .badge.s-open{back
   <div class="container">
     <div class="left-panel">
       <div class="section-tabs" id="section-tabs"></div>
-      <div class="prog-strip" id="prog-strip"><div class="prog-head"><span>Progress &middot; tap a number to jump</span><button class="prog-toggle" onclick="toggleProgress()" id="prog-toggle-live">Hide progress</button></div><div id="prog-live"></div><div class="prog-legend" id="prog-legend"></div></div>
+      <div class="prog-strip" id="prog-strip"><div class="prog-head"><span>Progress &middot; tap a number to jump</span><span class="prog-btns"><button class="prog-toggle" onclick="toggleProgress()" id="prog-toggle-live">Hide progress</button><button class="prog-toggle" onclick="toggleHidePalette()" id="pal-hide-btn">Hide palette</button><button class="prog-toggle prog-submit" onclick="manualSubmit()" id="head-submit">Submit test</button></span></div><div id="prog-live"></div><div class="prog-legend" id="prog-legend"></div></div>
       <div class="q-header"><span id="q-header">Question 1</span><span><span class="marks-chip" id="marks-chip"></span><span class="fs-ctl"><button onclick="changeFont(-1)" title="Smaller text">A&minus;</button><button onclick="changeFont(1)" title="Larger text">A+</button></span></span></div>
       <div class="q-body">
         <div id="q-text"></div>
@@ -693,8 +698,23 @@ applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 function setView(mode) { document.body.setAttribute('data-mode', mode); }
 setView('home');
 const TEST_SUMMARY_HTML = document.getElementById('summary-grid').innerHTML;
+let hidePalette = false;
+try { hidePalette = localStorage.getItem('jee_hide_palette') === '1'; } catch (e) {}
+function applyPaletteVisibility() {
+  document.getElementById('right-panel').classList.toggle('pal-hidden', hidePalette);
+  document.body.classList.toggle('pal-hidden', hidePalette);
+  document.getElementById('pal-hide-btn').textContent = hidePalette ? 'Show palette' : 'Hide palette';
+  document.getElementById('head-submit').textContent = solveMode ? 'Finish solving' : 'Submit test';
+}
+function toggleHidePalette() {
+  hidePalette = !hidePalette;
+  try { localStorage.setItem('jee_hide_palette', hidePalette ? '1' : '0'); } catch (e) {}
+  applyPaletteVisibility();
+  refreshSnake('live');
+}
 function applyModeUI() {
   document.getElementById('test-app').classList.toggle('solve-mode', solveMode);
+  applyPaletteVisibility();
   document.getElementById('mode-chip').style.display = (solveMode && testActive) ? 'inline-block' : 'none';
   document.getElementById('btn-submit').textContent = solveMode ? 'Finish solving' : 'Submit test';
 }
