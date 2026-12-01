@@ -436,6 +436,13 @@ html[data-theme="dark"] .el-chip.on{color:#0d1226;}
 
 /* phone: jump buttons on top, then Recently added, then Recent activity, then Folders */
 body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette" button belongs to the test screen only */
+.fst-banner{display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; text-align:left; cursor:pointer; margin:0 0 18px 0; padding:18px 24px; border-radius:14px; border:1px solid #243a9c; color:#fff; background:linear-gradient(120deg,#2a45b8 0%,#3454d1 45%,#6a4fd8 100%); box-shadow:0 2px 0 #1d2f80, 0 8px 20px rgba(52,84,209,.28); font-family:inherit; transition:transform .12s, filter .12s;}
+.fst-banner:hover{filter:brightness(1.07); transform:translateY(-1px);}
+.fst-banner:active{transform:translateY(1px);}
+.fst-banner .fst-t{font-size:1.15rem; font-weight:700; letter-spacing:.2px; display:block;}
+.fst-banner .fst-s{font-size:.9rem; opacity:.92; display:block; margin-top:3px;}
+.fst-banner .fst-go{font-size:1.6rem; line-height:1; flex:none;}
+html[data-theme="dark"] .fst-banner{border-color:#6b83ee;}
 .dash-jump{display:none;}
 @keyframes jumpPulse{0%{box-shadow:0 0 0 0 var(--accent);} 100%{box-shadow:0 0 0 14px transparent;}}
 .jump-flash{animation:jumpPulse .9s ease-out;}
@@ -536,6 +543,10 @@ body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette
     <h2>Welcome to your dashboard</h2>
     <p>Select a category below or search the library to begin your practice.</p>
   </div>
+  <button class="fst-banner" id="fst-banner" onclick="openFolder('JEE MAIN Full Tests - PCM'); jumpToSection('folders-section')">
+    <span><span class="fst-t">Full Syllabus Tests</span><span class="fst-s">25 Curated Actual JEE MAIN Previous Years Papers</span></span>
+    <span class="fst-go">&#10140;</span>
+  </button>
   <div class="dash-jump" id="dash-jump">
     <button class="btn btn-next" onclick="jumpToSection('folders-section')">&#128193; Folders</button>
     <button class="btn btn-slate" onclick="jumpToSection('history-section')">&#128339; Test history</button>
