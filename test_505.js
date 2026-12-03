@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_505'] = {
     title: "NGTM-15-01-2025 (PCM)",
-    category: "JEE MAIN Full Tests - PCM",
+    category: "JEE MAIN MOCK FSTs - PCM",
     uploadedAt: "2026-11-12T12:46:12Z",
     timeLimitMins: 180,
     randomizePoolSize: 0,

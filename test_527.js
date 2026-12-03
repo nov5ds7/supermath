@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_527'] = {
   title: "2020 4 SEP S-1(PCM)",
-  category: "JEE MAIN Full Tests - PCM",
+  category: "JEE MAIN PYQs FSTs - PCM",
   uploadedAt: "2026-12-01T15:19:00Z",
   timeLimitMins: 180,
   examPattern: "main",

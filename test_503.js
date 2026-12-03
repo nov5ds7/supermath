@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_503'] = {
     title: "NGTM-10-01-2025 Theory Based(PCM)",
-    category: "JEE MAIN Full Tests - PCM",
+    category: "JEE MAIN MOCK FSTs - PCM",
     uploadedAt: "2026-11-12T12:00:12Z",
     timeLimitMins: 180,
     randomizePoolSize: 0,

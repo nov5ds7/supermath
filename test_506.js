@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_506'] = {
   title: "2025 29 JAN S-1(PCM)",
-  category: "JEE MAIN Full Tests - PCM",
+  category: "JEE MAIN PYQs FSTs - PCM",
   uploadedAt: "2026-11-15T11:33:25Z",
   timeLimitMins: 180,
   examPattern: "main",

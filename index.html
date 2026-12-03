@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JEE CBT Simulator</title>
-<script>try{document.documentElement.setAttribute('data-theme', localStorage.getItem('jee_theme') === 'dark' ? 'dark' : 'light');}catch(e){}</script>
+<script>try{var s=localStorage.getItem('jee_theme');document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'neon' ? 'dark' : 'light');if(s==='neon')document.documentElement.setAttribute('data-look','neon');}catch(e){}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -443,6 +443,33 @@ body:not(.in-test) #pal-toggle{display:none !important;}   /* the phone "Palette
 .fst-banner .fst-s{font-size:.9rem; opacity:.92; display:block; margin-top:3px;}
 .fst-banner .fst-go{font-size:1.6rem; line-height:1; flex:none;}
 html[data-theme="dark"] .fst-banner{border-color:#6b83ee;}
+/* neon glass: the third look, same colours as the Supermath app (night sky, soft neon lights, frosted cards) */
+@media screen{
+  html[data-theme="dark"][data-look="neon"]{
+    --ink:#f4f6ff; --page-bg:#07081a; --card:rgba(40,44,96,.55); --border:rgba(150,200,255,.30); --border-strong:rgba(124,230,255,.55);
+    --accent:#6be7ff; --accent-dark:#a9f1ff; --accent-bg:rgba(80,190,255,.18);
+    --success:#8cffc8; --success-bg:rgba(70,255,170,.14); --danger:#ff8fa3; --danger-bg:rgba(255,70,110,.18);
+    --review:#d3b0ff; --review-bg:rgba(170,110,255,.20); --muted:#bfc6ea; --faint:#929bc8;
+    --surface:rgba(52,58,120,.55); --surface-2:rgba(255,255,255,.07); --hdr-bg:rgba(5,6,20,.85); --btn-bg:#3b4bb8;
+    --bd-danger:rgba(255,110,140,.65); --bd-success:rgba(90,255,180,.65); --bd-review:rgba(190,140,255,.65); --bd-accent:rgba(124,230,255,.55);
+    --warn:#ffd38a; --warn-bg:rgba(255,180,60,.16); --bd-warn:rgba(255,190,90,.65);
+    --grid:rgba(124,230,255,.06); --stripe:rgba(255,47,142,.06); --deco:.18; --shadow:rgba(0,0,0,.55);
+    --bar:repeating-linear-gradient(90deg,rgba(124,230,255,.35) 0 7px,rgba(124,230,255,.15) 7px 14px);
+  }
+  html[data-look="neon"] body[data-mode="home"]{background-image:radial-gradient(circle at 20% 15%,rgba(43,217,255,.30),transparent 42%),radial-gradient(circle at 85% 48%,rgba(255,63,208,.26),transparent 42%),radial-gradient(circle at 40% 95%,rgba(43,255,176,.22),transparent 40%); background-size:auto; background-attachment:fixed;}
+  html[data-look="neon"] body[data-mode="test"]{background-image:radial-gradient(circle at 80% 12%,rgba(255,154,43,.22),transparent 40%),radial-gradient(circle at 18% 60%,rgba(255,47,142,.22),transparent 42%),radial-gradient(circle at 75% 95%,rgba(122,63,255,.28),transparent 40%); background-size:auto; background-attachment:fixed;}
+  html[data-look="neon"] body[data-mode="solve"]{background-image:radial-gradient(circle at 20% 15%,rgba(43,255,176,.24),transparent 42%),radial-gradient(circle at 85% 55%,rgba(24,184,255,.26),transparent 42%),radial-gradient(circle at 40% 95%,rgba(138,75,255,.24),transparent 40%); background-size:auto; background-attachment:fixed;}
+  html[data-look="neon"] .fst-banner, html[data-look="neon"] .btn-primary, html[data-look="neon"] .btn-next{color:#07091c; border-color:#2fb6d9; background:linear-gradient(120deg,#4ff0ff,#b98cff); box-shadow:0 0 18px rgba(92,225,255,.40), inset 0 1px 0 rgba(255,255,255,.55);}
+  html[data-look="neon"] .btn-primary:hover, html[data-look="neon"] .btn-next:hover{background:linear-gradient(120deg,#4ff0ff,#b98cff);}
+  html[data-look="neon"] .btn-solve, html[data-look="neon"] .btn-green{color:#07091c; border-color:#27c79a; background:linear-gradient(120deg,#6bffb0,#4fe8ff); box-shadow:0 0 16px rgba(107,255,176,.32), inset 0 1px 0 rgba(255,255,255,.55);}
+  html[data-look="neon"] .btn-solve:hover{background:linear-gradient(120deg,#6bffb0,#4fe8ff);}
+  html[data-look="neon"] #folders-section, html[data-look="neon"] .right-sidebar, html[data-look="neon"] .prog-strip{backdrop-filter:blur(14px) saturate(170%); -webkit-backdrop-filter:blur(14px) saturate(170%);}
+  html[data-look="neon"] .modal-content{background:#151838; box-shadow:0 0 30px rgba(92,225,255,.28);}
+  html[data-look="neon"] .el-bar{background:#12142f;}
+  html[data-look="neon"] .modal-content input[type="text"]{background:#0d0f2a; color:#f4f6ff; border:1px solid rgba(124,230,255,.45);}
+  html[data-look="neon"] .theme-btn{box-shadow:0 0 12px rgba(92,225,255,.45); color:#6be7ff;}
+}
+
 .dash-jump{display:none;}
 @keyframes jumpPulse{0%{box-shadow:0 0 0 0 var(--accent);} 100%{box-shadow:0 0 0 14px transparent;}}
 .jump-flash{animation:jumpPulse .9s ease-out;}
@@ -543,8 +570,8 @@ html[data-theme="dark"] .fst-banner{border-color:#6b83ee;}
     <h2>Welcome to your dashboard</h2>
     <p>Select a category below or search the library to begin your practice.</p>
   </div>
-  <button class="fst-banner" id="fst-banner" onclick="openFolder('JEE MAIN Full Tests - PCM'); jumpToSection('folders-section')">
-    <span><span class="fst-t">Full Syllabus Tests</span><span class="fst-s">25 Curated Actual JEE MAIN Previous Years Papers</span></span>
+  <button class="fst-banner" id="fst-banner" onclick="openFolder('JEE MAIN PYQs FSTs - PCM'); jumpToSection('folders-section')">
+    <span><span class="fst-t">Full Syllabus Previous Years Papers</span><span class="fst-s">25 Curated Actual JEE MAIN Previous Years Papers</span></span>
     <span class="fst-go">&#10140;</span>
   </button>
   <div class="dash-jump" id="dash-jump">
@@ -756,17 +783,29 @@ let solveMode = false;       // true while a Solve-mode session is open
 let selectedMode = 'test';   // chosen in the start window
 let reviewMode = 'test';     // mode of the attempt shown on the result screen
 
+// Three looks: light, dark and neon glass. Neon is the dark theme plus data-look="neon", so every dark rule still applies.
+const THEMES = ['light', 'dark', 'neon'];
+function currentTheme() {
+  const h = document.documentElement;
+  return h.getAttribute('data-look') === 'neon' ? 'neon' : (h.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+}
 function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
+  const h = document.documentElement;
+  h.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  if (t === 'neon') h.setAttribute('data-look', 'neon'); else h.removeAttribute('data-look');
   const b = document.getElementById('theme-btn');
-  if (b) { b.innerHTML = t === 'dark' ? '&#9728;&#65039;' : '&#127769;'; b.title = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; }
+  // The button shows the look you would switch to.
+  if (b) {
+    b.innerHTML = t === 'light' ? '&#127769;' : (t === 'dark' ? '&#10022;' : '&#9728;&#65039;');
+    b.title = t === 'light' ? 'Switch to dark mode' : (t === 'dark' ? 'Switch to neon glass mode' : 'Switch to light mode');
+  }
 }
 function toggleTheme() {
-  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const t = THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length];
   try { localStorage.setItem('jee_theme', t); } catch (e) {}
   applyTheme(t);
 }
-applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+applyTheme(currentTheme());
 
 function setView(mode) { document.body.setAttribute('data-mode', mode); }
 setView('home');

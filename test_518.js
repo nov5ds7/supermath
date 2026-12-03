@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_518'] = {
   title: "2022 29 JUL S-2(PCM)",
-  category: "JEE MAIN Full Tests - PCM",
+  category: "JEE MAIN PYQs FSTs - PCM",
   uploadedAt: "2026-12-01T15:12:00Z",
   timeLimitMins: 180,
   examPattern: "main",

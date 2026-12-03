@@ -1,7 +1,7 @@
 window.testBank = window.testBank || {};
 window.testBank['test_508'] = {
   title: "2024 6 APR S-1(PCM)",
-  category: "JEE MAIN Full Tests - PCM",
+  category: "JEE MAIN PYQs FSTs - PCM",
   uploadedAt: "2026-11-15T11:37:27Z",
   timeLimitMins: 180,
   examPattern: "main",
